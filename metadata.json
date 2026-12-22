@@ -1,0 +1,6 @@
+{
+  "name": "NOIR STUDIO",
+  "description": "Loja minimalista monocromática com vitrine inteligente, estoque real, checkout via WhatsApp e área do lojista local.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

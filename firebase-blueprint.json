@@ -1,0 +1,236 @@
+{
+  "entities": {
+    "StoreConfigPublic": {
+      "title": "StoreConfigPublic",
+      "description": "Configurações públicas da loja visíveis para todos os visitantes.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "storeTagline": { "type": "string", "maxLength": 240 },
+        "whatsapp": { "type": "string", "maxLength": 20, "pattern": "^[0-9]{0,20}$" },
+        "pixKey": { "type": "string", "maxLength": 140 },
+        "pixHolder": { "type": "string", "maxLength": 120 },
+        "fixedShipping": { "type": "number" },
+        "freeShippingThreshold": { "type": "number" },
+        "coupons": { "type": "array" },
+        "themeId": { "type": "string", "enum": ["galeria", "noir", "pinho_areia", "custom"] },
+        "customBg": { "type": "string", "maxLength": 20 },
+        "customAccent": { "type": "string", "maxLength": 20 },
+        "originName": { "type": "string", "maxLength": 100 },
+        "originAddress": { "type": "string", "maxLength": 240 },
+        "originCep": { "type": "string", "maxLength": 12 },
+        "originHours": { "type": "string", "maxLength": 160 },
+        "senderName": { "type": "string", "maxLength": 140 },
+        "senderDocument": { "type": "string", "maxLength": 24 },
+        "senderPhone": { "type": "string", "maxLength": 24 },
+        "senderEmail": { "type": "string", "maxLength": 160 },
+        "deliveryEnabled": { "type": "boolean" },
+        "pickupEnabled": { "type": "boolean" },
+        "correiosServices": { "type": "array" },
+        "seedDismissed": { "type": "boolean" },
+        "inactivityMinutes": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "storeName",
+        "storeTagline",
+        "whatsapp",
+        "pixKey",
+        "pixHolder",
+        "fixedShipping",
+        "freeShippingThreshold",
+        "coupons",
+        "themeId",
+        "updatedAt"
+      ]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Categoria de navegação e organização das peças da loja.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "order": { "type": "number" },
+        "active": { "type": "boolean" },
+        "isSpecial": { "type": "boolean" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "order", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Peça disponível no catálogo público da loja.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "composition": { "type": "string", "maxLength": 400 },
+        "price": { "type": "number" },
+        "promoPrice": { "type": "number" },
+        "image": { "type": "string", "maxLength": 350000 },
+        "sizes": { "type": "array" },
+        "colors": { "type": "array" },
+        "stockBySize": { "type": "object" },
+        "soldCount": { "type": "number" },
+        "isNew": { "type": "boolean" },
+        "weightGrams": { "type": "number" },
+        "heightCm": { "type": "number" },
+        "widthCm": { "type": "number" },
+        "lengthCm": { "type": "number" },
+        "isExample": { "type": "boolean" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "sku",
+        "name",
+        "category",
+        "description",
+        "composition",
+        "price",
+        "image",
+        "sizes",
+        "colors",
+        "stockBySize",
+        "soldCount",
+        "isNew",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Pedido registrado pelo checkout. Suporta entrega (Correios) ou retirada na loja. Contém PII e só pode ser lido por administradores ou pelo próprio comprador autenticado.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "number": { "type": "number" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "number" },
+        "serverCreatedAt": { "type": "string", "format": "date-time" },
+        "fulfillmentType": { "type": "string", "enum": ["entrega", "retirada"] },
+        "status": { "type": "string", "enum": ["aguardando", "pago", "enviado", "entregue", "cancelado"] },
+        "deliveryStatus": {
+          "type": "string",
+          "enum": [
+            "aguardando_pagamento",
+            "pagamento_aprovado",
+            "preparando",
+            "aguardando_postagem",
+            "enviado",
+            "em_transito",
+            "entregue",
+            "pronto_retirada",
+            "retirado",
+            "cancelado"
+          ]
+        },
+        "stockRestored": { "type": "boolean" },
+        "customer": { "type": "object" },
+        "address": { "type": "object" },
+        "items": { "type": "array" },
+        "shippingService": { "type": "object" },
+        "trackingCode": { "type": "string", "maxLength": 40 },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "shipping": { "type": "number" },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["pix", "credito", "debito", "boleto"] },
+        "notes": { "type": "string", "maxLength": 500 }
+      },
+      "required": [
+        "id",
+        "number",
+        "createdAt",
+        "serverCreatedAt",
+        "status",
+        "stockRestored",
+        "customer",
+        "address",
+        "items",
+        "subtotal",
+        "discount",
+        "shipping",
+        "total",
+        "paymentMethod"
+      ]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Lista de UIDs autorizados como administradores adicionais.",
+      "type": "object",
+      "properties": {
+        "active": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["admin", "staff"] }
+      },
+      "required": ["active"]
+    },
+    "AdminEmail": {
+      "title": "AdminEmail",
+      "description": "E-mail Google verificado autorizado a acessar o painel da loja com controle por função (RBAC).",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "active": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["admin", "staff"] },
+        "label": { "type": "string", "maxLength": 80 }
+      },
+      "required": ["email", "active"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Registro imutável (append-only) de auditoria da Central de Segurança.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "target": { "type": "string", "maxLength": 160 },
+        "details": { "type": "string", "maxLength": 500 },
+        "severity": { "type": "string", "enum": ["info", "warning", "critical"] },
+        "userAgent": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorEmail", "actorUid", "action", "severity", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/storeConfig/{configId}": {
+      "schema": { "$ref": "#/entities/StoreConfigPublic" },
+      "description": "Configuração pública única da loja no documento public."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Categorias dinâmicas de moda feminina da vitrine."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catálogo público de peças da loja com peso e dimensões para cálculo dos Correios."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Pedidos feitos pelos clientes (entrega ou retirada). PII restrita ao admin ou ao próprio comprador autenticado."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "UIDs de administradores autorizados."
+    },
+    "/adminEmails/{emailId}": {
+      "schema": { "$ref": "#/entities/AdminEmail" },
+      "description": "E-mails Google autorizados a administrar a loja com papel RBAC (admin ou staff)."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Trilha de auditoria imutável da Central de Segurança."
+    }
+  }
+}
